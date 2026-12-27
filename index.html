@@ -1,83 +1,703 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Сайт в разработке</title>
+    <title>Minecraft Mods & Tools — Скоро</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --color-canvas: #ffffff;
+            --color-paper: #ffffff;
+            --color-surface-alt: #fafafa;
+            --color-ink: #0a0a0a;
+            --color-ink-soft: #171717;
+            --color-mid-gray: #737373;
+            --color-hairline: #e5e5e5;
+            --color-ember: #e7000b;
+
+            --font-geist: 'Geist', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+            --text-caption: 12px;
+            --leading-caption: 1.33;
+            --tracking-caption: 0.6px;
+            --text-body: 14px;
+            --leading-body: 1.43;
+            --text-body-lg: 16px;
+            --leading-body-lg: 1.5;
+            --text-subheading: 18px;
+            --leading-subheading: 1.56;
+            --text-heading-sm: 24px;
+            --leading-heading-sm: 1.33;
+            --tracking-heading-sm: -0.6px;
+            --text-heading: 30px;
+            --leading-heading: 1.2;
+            --tracking-heading: -0.75px;
+            --text-heading-lg: 36px;
+            --leading-heading-lg: 1.11;
+            --tracking-heading-lg: -0.9px;
+            --text-display: 48px;
+            --leading-display: 1.1;
+            --tracking-display: -2.4px;
+
+            --font-weight-regular: 400;
+            --font-weight-medium: 500;
+            --font-weight-semibold: 600;
+
+            --spacing-4: 4px;
+            --spacing-8: 8px;
+            --spacing-12: 12px;
+            --spacing-16: 16px;
+            --spacing-20: 20px;
+            --spacing-24: 24px;
+            --spacing-48: 48px;
+
+            --page-max-width: 1280px;
+            --card-padding: 20px;
+            --element-gap: 8px;
+
+            --radius-cards: 24px;
+            --radius-buttons: 18px;
+            --radius-badges: 18px;
+            --radius-inputs: 18px;
+
+            --shadow-subtle: oklab(0.145 -0.00000143796 0.00000340492 / 0.05) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px;
+        }
+
+        /* Dark theme — also applied via .dark class on <html> */
+        html[data-theme="dark"],
+        html.dark {
+            --color-canvas: #0a0a0a;
+            --color-paper: #0a0a0a;
+            --color-surface-alt: #141414;
+            --color-ink: #fafafa;
+            --color-ink-soft: #e5e5e5;
+            --color-mid-gray: #a3a3a3;
+            --color-hairline: #262626;
+            --color-ember: #ff3b3b;
+            --shadow-subtle: 0 0 0 1px rgba(255,255,255,0.06), 0 1px 3px rgba(0,0,0,0.6), 0 1px 2px -1px rgba(0,0,0,0.6);
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
+        html, body {
+            height: 100%;
+        }
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: var(--font-geist);
+            font-size: var(--text-body);
+            line-height: var(--leading-body);
+            font-weight: var(--font-weight-regular);
+            color: var(--color-ink);
+            background: var(--color-paper);
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            font-feature-settings: "ss01" on, "cv11" on;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .page {
             min-height: 100vh;
             display: flex;
+            flex-direction: column;
+            padding: var(--spacing-24);
+            max-width: var(--page-max-width);
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: var(--spacing-24);
+            border-bottom: 1px solid var(--color-hairline);
+            gap: var(--spacing-16);
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-8);
+            font-weight: var(--font-weight-semibold);
+            font-size: var(--text-body-lg);
+            letter-spacing: -0.3px;
+        }
+
+        .brand-mark {
+            width: 22px;
+            height: 22px;
+            color: var(--color-ink);
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-16);
+        }
+
+        .topbar nav {
+            display: flex;
+            gap: var(--spacing-24);
+        }
+
+        .topbar nav a {
+            font-size: var(--text-body);
+            color: var(--color-mid-gray);
+            text-decoration: none;
+            font-weight: var(--font-weight-medium);
+            transition: color 0.15s ease;
+        }
+
+        .topbar nav a:hover {
+            color: var(--color-ink);
+        }
+
+        .toggles {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-8);
+        }
+
+        .segmented {
+            display: inline-flex;
+            background: var(--color-surface-alt);
+            border: 1px solid var(--color-hairline);
+            border-radius: var(--radius-buttons);
+            padding: 2px;
+            gap: 2px;
+        }
+
+        .segmented button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 30px;
+            padding: 0 10px;
+            border: none;
+            background: transparent;
+            border-radius: var(--radius-buttons);
+            font-family: var(--font-geist);
+            font-size: var(--text-caption);
+            line-height: var(--leading-caption);
+            letter-spacing: var(--tracking-caption);
+            font-weight: var(--font-weight-medium);
+            text-transform: uppercase;
+            color: var(--color-mid-gray);
+            cursor: pointer;
+            transition: background 0.15s ease, color 0.15s ease;
+        }
+
+        .segmented button:hover {
+            color: var(--color-ink);
+        }
+
+        .segmented button[aria-pressed="true"] {
+            background: var(--color-ink);
+            color: var(--color-paper);
+        }
+
+        .icon-toggle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border: 1px solid var(--color-hairline);
+            background: var(--color-surface-alt);
+            border-radius: var(--radius-buttons);
+            color: var(--color-ink);
+            cursor: pointer;
+            transition: background 0.15s ease, color 0.15s ease;
+        }
+
+        .icon-toggle:hover {
+            background: var(--color-hairline);
+        }
+
+        .icon-toggle svg {
+            width: 18px;
+            height: 18px;
+            stroke-width: 1.75;
+        }
+
+        .hero {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: #fff;
             text-align: center;
-            padding: 20px;
+            padding: var(--spacing-48) var(--spacing-16);
+            min-height: 60vh;
         }
 
-        .container {
-            max-width: 600px;
-            padding: 40px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 20px;
-            backdrop-filter: blur(10px);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
-            animation: fadeIn 1s ease-in-out;
+        .badge {
+            display: inline-block;
+            background: var(--color-ink-soft);
+            color: var(--color-surface-alt);
+            border-radius: var(--radius-badges);
+            padding: 2px 8px;
+            font-size: var(--text-caption);
+            line-height: var(--leading-caption);
+            letter-spacing: var(--tracking-caption);
+            font-weight: var(--font-weight-medium);
+            text-transform: uppercase;
+            margin-bottom: var(--spacing-24);
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
+        html[data-theme="dark"] .badge,
+        html.dark .badge {
+            background: var(--color-ink-soft);
+            color: var(--color-canvas);
         }
 
-        h1 {
-            font-size: 2.5rem;
-            margin-bottom: 20px;
+        .hero h1 {
+            font-size: var(--text-display);
+            line-height: var(--leading-display);
+            letter-spacing: var(--tracking-display);
+            font-weight: var(--font-weight-semibold);
+            color: var(--color-ink);
+            max-width: 900px;
+            margin-bottom: var(--spacing-24);
         }
 
-        p {
-            font-size: 1.1rem;
-            line-height: 1.6;
-            margin-bottom: 20px;
+        .hero p.lead {
+            font-size: var(--text-subheading);
+            line-height: var(--leading-subheading);
+            color: var(--color-mid-gray);
+            max-width: 640px;
+            margin-bottom: var(--spacing-24);
+        }
+
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-8);
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 40px;
+            padding: 0 16px;
+            border-radius: var(--radius-buttons);
+            font-family: var(--font-geist);
+            font-size: var(--text-body);
+            line-height: var(--leading-body);
+            font-weight: var(--font-weight-medium);
+            cursor: pointer;
+            text-decoration: none;
+            border: none;
+            transition: opacity 0.15s ease, background 0.15s ease;
+        }
+
+        .btn-primary {
+            background: var(--color-ink);
+            color: var(--color-paper);
+        }
+
+        .btn-primary:hover {
             opacity: 0.9;
         }
 
-        .icon {
-            font-size: 4rem;
-            margin-bottom: 20px;
-            animation: pulse 2s infinite;
+        .btn-ghost {
+            background: var(--color-canvas);
+            color: var(--color-ink);
+            border: 1px solid var(--color-hairline);
         }
 
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.1); }
+        .btn-ghost:hover {
+            background: var(--color-hairline);
         }
 
-        .footer {
-            margin-top: 30px;
-            font-size: 0.9rem;
-            opacity: 0.7;
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--spacing-16);
+            padding: var(--spacing-48) 0;
+            border-top: 1px solid var(--color-hairline);
+        }
+
+        .feature {
+            background: var(--color-surface-alt);
+            border: 1px solid var(--color-hairline);
+            border-radius: var(--radius-cards);
+            padding: var(--card-padding);
+            text-align: left;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .feature-icon {
+            width: 32px;
+            height: 32px;
+            color: var(--color-ink);
+            margin-bottom: var(--spacing-16);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .feature-icon svg {
+            width: 100%;
+            height: 100%;
+            stroke-width: 1.75;
+        }
+
+        .feature h2 {
+            font-size: var(--text-body-lg);
+            line-height: var(--leading-body-lg);
+            font-weight: var(--font-weight-semibold);
+            color: var(--color-ink);
+            margin-bottom: var(--spacing-8);
+        }
+
+        .feature p {
+            font-size: var(--text-body);
+            line-height: var(--leading-body);
+            color: var(--color-mid-gray);
+        }
+
+        footer {
+            padding-top: var(--spacing-24);
+            border-top: 1px solid var(--color-hairline);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: var(--spacing-12);
+        }
+
+        footer .copy {
+            font-size: var(--text-caption);
+            line-height: var(--leading-caption);
+            letter-spacing: var(--tracking-caption);
+            color: var(--color-mid-gray);
+            text-transform: uppercase;
+        }
+
+        footer .contact {
+            font-size: var(--text-body);
+            color: var(--color-mid-gray);
+        }
+
+        footer .contact a {
+            color: var(--color-ink);
+            font-weight: var(--font-weight-medium);
+            text-decoration: none;
+            border-bottom: 1px solid var(--color-hairline);
+            transition: border-color 0.15s ease;
+        }
+
+        footer .contact a:hover {
+            border-color: var(--color-ink);
+        }
+
+        @media (max-width: 900px) {
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: var(--text-heading-lg);
+                line-height: var(--leading-heading-lg);
+                letter-spacing: var(--tracking-heading-lg);
+            }
+        }
+
+        @media (max-width: 720px) {
+            .topbar nav {
+                display: none;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .page {
+                padding: var(--spacing-16);
+            }
+
+            .topbar {
+                gap: var(--spacing-12);
+            }
+
+            .topbar-right {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .hero {
+                padding: var(--spacing-24) var(--spacing-4);
+                min-height: 55vh;
+            }
+
+            .hero h1 {
+                font-size: var(--text-heading);
+                line-height: var(--leading-heading);
+                letter-spacing: var(--tracking-heading);
+            }
+
+            .hero p.lead {
+                font-size: var(--text-body-lg);
+                line-height: var(--leading-body-lg);
+            }
+
+            footer {
+                flex-direction: column;
+                align-items: flex-start;
+            }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="icon">🚧</div>
-        <h1>Сайт в разработке</h1>
-        <p>Мы работаем над созданием чего-то удивительного. Заходите позже!</p>
-        <p>А пока вы можете связаться с нами:</p>
-        <p><strong>Email: ---------@-----.--</strong></p>
-        <div class="footer">
-            &copy; 2025 Все права защищены
-        </div>
+    <div class="page">
+        <header class="topbar">
+            <div class="brand">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2 2 7l10 5 10-5-10-5Z"/>
+                        <path d="m2 17 10 5 10-5"/>
+                        <path d="m2 12 10 5 10-5"/>
+                    </svg>
+                </span>
+                <span>Blockforge</span>
+            </div>
+
+            <div class="topbar-right">
+                <nav>
+                    <a href="#mods" data-i18n="nav_mods">Моды</a>
+                    <a href="#tools" data-i18n="nav_tools">Утилиты</a>
+                    <a href="#packs" data-i18n="nav_packs">Сборки</a>
+                </nav>
+
+                <div class="toggles">
+                    <div class="segmented" role="group" aria-label="Language">
+                        <button type="button" id="lang-ru" aria-pressed="true" data-lang="ru">RU</button>
+                        <button type="button" id="lang-en" aria-pressed="false" data-lang="en">EN</button>
+                    </div>
+
+                    <button type="button" class="icon-toggle" id="theme-toggle" aria-label="Toggle theme" title="Theme">
+                        <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="4"/>
+                            <path d="M12 2v2"/>
+                            <path d="M12 20v2"/>
+                            <path d="m4.93 4.93 1.41 1.41"/>
+                            <path d="m17.66 17.66 1.41 1.41"/>
+                            <path d="M2 12h2"/>
+                            <path d="M20 12h2"/>
+                            <path d="m6.34 17.66-1.41 1.41"/>
+                            <path d="m19.07 4.93-1.41 1.41"/>
+                        </svg>
+                        <svg id="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+                            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="hero">
+            <span class="badge" data-i18n="badge">В разработке</span>
+            <h1 data-i18n="hero_title">Моды и утилиты для Minecraft — от нашей команды</h1>
+            <p class="lead" data-i18n="hero_lead">
+                Мы создаём моды, сборки и инструменты для создателей карт и режимов.
+                Скоро здесь появятся наши проекты — заходите позже.
+            </p>
+            <div class="actions">
+                <a href="mailto:---------@--.--" class="btn btn-primary" data-i18n="btn_contact">Написать нам</a>
+                <a href="#mods" class="btn btn-ghost" data-i18n="btn_more">Узнать больше</a>
+            </div>
+        </main>
+
+        <section class="features" id="mods">
+            <article class="feature" id="mods">
+                <div class="feature-icon" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M15 12l-8.5 8.5c-.83.83-2.17.83-3 0 0 0 0 0 0 0a2.12 2.12 0 0 1 0-3L12 9"/>
+                        <path d="M17.64 15L22 10.64"/>
+                        <path d="M20.91 11.7l-1.25-1.25c-.6-.6-.93-1.4-.93-2.25v-.86L16.01 4.6a5.56 5.56 0 0 0-3.94-1.64H9l.92.82A6.18 6.18 0 0 1 12 8.4v1.56l2 2h2.47l2.26 1.91"/>
+                    </svg>
+                </div>
+                <h2 data-i18n="feature_mods_title">Моды</h2>
+                <p data-i18n="feature_mods_text">Собственные моды для Minecraft — механики, контент и улучшения, разработанные нашей командой.</p>
+            </article>
+
+            <article class="feature" id="tools">
+                <div class="feature-icon" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                    </svg>
+                </div>
+                <h2 data-i18n="feature_tools_title">Утилиты</h2>
+                <p data-i18n="feature_tools_text">Инструменты для создателей карт и режимов: редакторы, генераторы и помощники для разработки.</p>
+            </article>
+
+            <article class="feature" id="packs">
+                <div class="feature-icon" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+                        <path d="m3.3 7 8.7 5 8.7-5"/>
+                        <path d="M12 22V12"/>
+                    </svg>
+                </div>
+                <h2 data-i18n="feature_packs_title">Сборки</h2>
+                <p data-i18n="feature_packs_text">Готовые сборки модов и утилит для создателей карт и режимов — всё необходимое в одном месте.</p>
+            </article>
+        </section>
+
+        <footer>
+            <span class="copy" data-i18n="footer_copy">&copy; 2026 Blockforge — Все права защищены</span>
+            <span class="contact"><span data-i18n="footer_contact">Связаться:</span> <a href="mailto:---------@--.--">---------@--.--</a></span>
+        </footer>
     </div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            // Guard against double-initialization
+            if (window.__blockforgeInit) return;
+            window.__blockforgeInit = true;
+
+            var STORAGE_THEME = 'blockforge-theme';
+            var STORAGE_LANG = 'blockforge-lang';
+
+            var translations = {
+                ru: {
+                    nav_mods: 'Моды',
+                    nav_tools: 'Утилиты',
+                    nav_packs: 'Сборки',
+                    badge: 'В разработке',
+                    hero_title: 'Моды и утилиты для Minecraft — от нашей команды',
+                    hero_lead: 'Мы создаём моды, сборки и инструменты для создателей карт и режимов. Скоро здесь появятся наши проекты — заходите позже.',
+                    btn_contact: 'Написать нам',
+                    btn_more: 'Узнать больше',
+                    feature_mods_title: 'Моды',
+                    feature_mods_text: 'Собственные моды для Minecraft — механики, контент и улучшения, разработанные нашей командой.',
+                    feature_tools_title: 'Утилиты',
+                    feature_tools_text: 'Инструменты для создателей карт и режимов: редакторы, генераторы и помощники для разработки.',
+                    feature_packs_title: 'Сборки',
+                    feature_packs_text: 'Готовые сборки модов и утилит для создателей карт и режимов — всё необходимое в одном месте.',
+                    footer_copy: '© 2026 Blockforge — Все права защищены',
+                    footer_contact: 'Связаться:',
+                    title: 'Minecraft Mods & Tools — Скоро',
+                    aria_theme: 'Переключить тему',
+                    aria_lang: 'Язык'
+                },
+                en: {
+                    nav_mods: 'Mods',
+                    nav_tools: 'Tools',
+                    nav_packs: 'Packs',
+                    badge: 'In development',
+                    hero_title: 'Minecraft mods and tools — from our team',
+                    hero_lead: 'We build mods, packs and tools for map and mode creators. Our projects will appear here soon — check back later.',
+                    btn_contact: 'Contact us',
+                    btn_more: 'Learn more',
+                    feature_mods_title: 'Mods',
+                    feature_mods_text: 'Our own Minecraft mods — mechanics, content and improvements built by our team.',
+                    feature_tools_title: 'Tools',
+                    feature_tools_text: 'Tools for map and mode creators: editors, generators and development helpers.',
+                    feature_packs_title: 'Packs',
+                    feature_packs_text: 'Ready-made mod and tool packs for map and mode creators — everything in one place.',
+                    footer_copy: '© 2026 Blockforge — All rights reserved',
+                    footer_contact: 'Contact:',
+                    title: 'Minecraft Mods & Tools — Soon',
+                    aria_theme: 'Toggle theme',
+                    aria_lang: 'Language'
+                }
+            };
+
+            var root = document.documentElement;
+            var themeToggle = document.getElementById('theme-toggle');
+            var iconSun = document.getElementById('icon-sun');
+            var iconMoon = document.getElementById('icon-moon');
+            var langRu = document.getElementById('lang-ru');
+            var langEn = document.getElementById('lang-en');
+
+            var currentLang = 'ru';
+
+            // Safe storage helpers — never throw
+            function storeGet(key) {
+                try { return window.localStorage.getItem(key); } catch (e) { return null; }
+            }
+            function storeSet(key, val) {
+                try { window.localStorage.setItem(key, val); } catch (e) { /* ignore */ }
+            }
+
+            function isDark() {
+                return root.getAttribute('data-theme') === 'dark' || root.classList.contains('dark');
+            }
+
+            function applyTheme(theme) {
+                var dark = theme === 'dark';
+                root.setAttribute('data-theme', dark ? 'dark' : 'light');
+                root.classList.toggle('dark', dark);
+                if (iconSun) iconSun.style.display = dark ? 'none' : 'block';
+                if (iconMoon) iconMoon.style.display = dark ? 'block' : 'none';
+                if (themeToggle) {
+                    themeToggle.setAttribute('aria-label', translations[currentLang].aria_theme);
+                    themeToggle.setAttribute('title', translations[currentLang].aria_theme);
+                    themeToggle.setAttribute('aria-pressed', String(dark));
+                }
+                storeSet(STORAGE_THEME, dark ? 'dark' : 'light');
+            }
+
+            function applyLang(lang) {
+                currentLang = lang;
+                root.setAttribute('lang', lang === 'ru' ? 'ru' : 'en');
+                var dict = translations[lang];
+
+                document.querySelectorAll('[data-i18n]').forEach(function (el) {
+                    var key = el.getAttribute('data-i18n');
+                    if (dict[key] !== undefined) el.textContent = dict[key];
+                });
+
+                document.title = dict.title;
+                if (langRu) langRu.setAttribute('aria-pressed', String(lang === 'ru'));
+                if (langEn) langEn.setAttribute('aria-pressed', String(lang === 'en'));
+                if (themeToggle) {
+                    themeToggle.setAttribute('aria-label', dict.aria_theme);
+                    themeToggle.setAttribute('title', dict.aria_theme);
+                }
+                storeSet(STORAGE_LANG, lang);
+            }
+
+            // Init theme: saved -> system preference -> light
+            var savedTheme = storeGet(STORAGE_THEME);
+            var prefersDark = false;
+            try {
+                prefersDark = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            } catch (e) { prefersDark = false; }
+            applyTheme(savedTheme === 'dark' || savedTheme === 'light'
+                ? savedTheme
+                : (prefersDark ? 'dark' : 'light'));
+
+            // Init language
+            var savedLang = storeGet(STORAGE_LANG);
+            applyLang(savedLang === 'en' || savedLang === 'ru' ? savedLang : 'ru');
+
+            // Theme toggle — single handler, no bubbling issue
+            if (themeToggle) {
+                themeToggle.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    applyTheme(isDark() ? 'light' : 'dark');
+                });
+            }
+
+            // Language buttons
+            if (langRu) langRu.addEventListener('click', function () { applyLang('ru'); });
+            if (langEn) langEn.addEventListener('click', function () { applyLang('en'); });
+        })();
+    </script>
 </body>
 </html>
